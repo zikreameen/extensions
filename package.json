@@ -1,0 +1,189 @@
+{
+  "name": "zikriyonai",
+  "displayName": "ZikriyonAI",
+  "description": "ZikriyonAI — AI Coding Assistant by ZEAIPC. Chat, explain, fix, optimize and document code right inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "zeaipc",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "zikriyonai",
+    "zeaipc",
+    "ai",
+    "coding assistant",
+    "chat"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zikreameen/extensions.git"
+  },
+  "homepage": "https://zikriyonai.zeaipc.in",
+  "bugs": {
+    "url": "https://github.com/zikreameen/extensions/issues"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:zikriyonai.chat",
+    "onCommand:zikriyonai.setApiKey",
+    "onCommand:zikriyonai.clearApiKey",
+    "onCommand:zikriyonai.openChat",
+    "onCommand:zikriyonai.explainSelection",
+    "onCommand:zikriyonai.fixSelection",
+    "onCommand:zikriyonai.optimizeSelection",
+    "onCommand:zikriyonai.commentSelection"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "zikriyonai",
+          "title": "ZikriyonAI",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "zikriyonai": [
+        {
+          "type": "webview",
+          "id": "zikriyonai.chat",
+          "name": "ZikriyonAI Chat",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "zikriyonai.setApiKey",
+        "title": "ZikriyonAI: Set API Key"
+      },
+      {
+        "command": "zikriyonai.clearApiKey",
+        "title": "ZikriyonAI: Clear API Key"
+      },
+      {
+        "command": "zikriyonai.openChat",
+        "title": "ZikriyonAI: Open Chat"
+      },
+      {
+        "command": "zikriyonai.explainSelection",
+        "title": "ZikriyonAI: Explain Selection"
+      },
+      {
+        "command": "zikriyonai.fixSelection",
+        "title": "ZikriyonAI: Fix / Debug Selection"
+      },
+      {
+        "command": "zikriyonai.optimizeSelection",
+        "title": "ZikriyonAI: Optimize & Clean Code"
+      },
+      {
+        "command": "zikriyonai.commentSelection",
+        "title": "ZikriyonAI: Add Comments / Docstrings"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "zikriyonai.explainSelection",
+          "when": "editorHasSelection",
+          "group": "zikriyonai@1"
+        },
+        {
+          "command": "zikriyonai.fixSelection",
+          "when": "editorHasSelection",
+          "group": "zikriyonai@2"
+        },
+        {
+          "command": "zikriyonai.optimizeSelection",
+          "when": "editorHasSelection",
+          "group": "zikriyonai@3"
+        },
+        {
+          "command": "zikriyonai.commentSelection",
+          "when": "editorHasSelection",
+          "group": "zikriyonai@4"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zikriyonai.explainSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "zikriyonai.fixSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "zikriyonai.optimizeSelection",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "zikriyonai.commentSelection",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ZikriyonAI",
+      "properties": {
+        "zikriyonai.baseUrl": {
+          "type": "string",
+          "default": "https://api.zikriyonai.zeaipc.in/v1",
+          "description": "ZikriyonAI API base URL (OpenAI-compatible /chat/completions endpoint)."
+        },
+        "zikriyonai.model": {
+          "type": "string",
+          "default": "zikriyonai-7b",
+          "description": "Model name to use for chat completions."
+        },
+        "zikriyonai.temperature": {
+          "type": "number",
+          "default": 0.4,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Sampling temperature (0 = deterministic, 1 = creative)."
+        },
+        "zikriyonai.maxTokens": {
+          "type": "number",
+          "default": 2048,
+          "minimum": 128,
+          "maximum": 8192,
+          "description": "Maximum tokens in a single reply."
+        },
+        "zikriyonai.replyLanguage": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "english",
+            "hinglish",
+            "hindi"
+          ],
+          "default": "auto",
+          "description": "Preferred language for explanations and answers."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.6.3"
+  }
+}

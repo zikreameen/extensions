@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}'; img-src {{cspSource}} data: https:;"
+    />
+    <link rel="stylesheet" href="{{chatCss}}" />
+    <title>ZikriyonAI</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="{{logo}}" alt="" class="logo" />
+        <div>
+          <b>ZikriyonAI</b>
+          <small id="modelName">zikriyonai-7b</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="clearBtn" class="icon-btn" title="Clear chat">Clear</button>
+      </div>
+    </header>
+
+    <div id="keyBanner" class="banner hidden">
+      <span>API key set nahi hai.</span>
+      <button id="setKeyBtn" class="btn small">Set API Key</button>
+      <a id="getKeyLink" href="#">Get a key</a>
+    </div>
+
+    <main id="messages" class="messages"></main>
+
+    <footer class="composer">
+      <textarea id="input" rows="2" placeholder="Ask ZikriyonAI… (Enter to send, Shift+Enter for new line)"></textarea>
+      <div class="row">
+        <span class="hint" id="status">Ready</span>
+        <button id="stopBtn" class="btn stop hidden">Stop</button>
+        <button id="sendBtn" class="btn primary">Send</button>
+      </div>
+    </footer>
+
+    <script nonce="{{nonce}}" src="{{chatJs}}"></script>
+  </body>
+</html>
