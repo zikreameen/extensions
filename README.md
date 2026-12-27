@@ -1,64 +1,36 @@
-# ZikriyonAI — AI Coding Assistant (VS Code Extension)
+# ZikriyonAI — Extensions
 
-**ZikriyonAI** by [ZEAIPC](https://zikriyonai.zeaipc.in) brings an AI coding assistant right into VS Code: chat in the sidebar, explain/fix/optimize/document any selection from the right-click menu.
+Official extensions for [ZikriyonAI](https://zikriyonai.zeaipc.in) by ZEAIPC.
 
-## Features
-
-- **Sidebar chat panel** — streaming answers (SSE), Stop button, markdown + code blocks with **Copy** and **Insert at Cursor**, Clear Chat.
-- **Editor right-click menu** (when code is selected):
-  - `ZikriyonAI: Explain Selection`
-  - `ZikriyonAI: Fix / Debug Selection`
-  - `ZikriyonAI: Optimize & Clean Code`
-  - `ZikriyonAI: Add Comments / Docstrings`
-- **Secure API key storage** — key is saved in VS Code's SecretStorage (`ZikriyonAI: Set API Key`), never written to settings files.
-- **Language-aware answers** — English, Hindi, Hinglish or auto.
-
-## Setup
-
-1. Install the extension (`.vsix` → **Extensions → … → Install from VSIX…**).
-2. Get an API key at <https://zikriyonai.zeaipc.in/keys>.
-3. Run **`ZikriyonAI: Set API Key`** from the Command Palette (or click **Set API Key** in the chat panel banner).
-4. Open the **ZikriyonAI** icon in the activity bar and start chatting.
-
-![ZikriyonAI chat panel](media/icon.png)
-
-## Settings
-
-| Setting | Default | Description |
-| --- | --- | --- |
-| `zikriyonai.baseUrl` | `https://api.zikriyonai.zeaipc.in/v1` | API base URL (OpenAI-compatible `/chat/completions`) |
-| `zikriyonai.model` | `zikriyonai-7b` | Model name |
-| `zikriyonai.temperature` | `0.4` | Sampling temperature |
-| `zikriyonai.maxTokens` | `2048` | Max tokens per reply |
-| `zikriyonai.replyLanguage` | `auto` | `auto` · `english` · `hinglish` · `hindi` |
-
-## Commands
-
-| Command | What it does |
+| Folder | What it is |
 | --- | --- |
-| `ZikriyonAI: Set API Key` | Save your `sk-arc-…` key securely |
-| `ZikriyonAI: Clear API Key` | Remove the saved key |
-| `ZikriyonAI: Open Chat` | Focus the chat panel |
-| `ZikriyonAI: Explain Selection` | Explain the selected code |
-| `ZikriyonAI: Fix / Debug Selection` | Find and fix bugs in the selection |
-| `ZikriyonAI: Optimize & Clean Code` | Refactor for readability & performance |
-| `ZikriyonAI: Add Comments / Docstrings` | Document the selection |
+| [`vscode-extension/`](vscode-extension) | **VS Code extension** — sidebar chat, right-click Explain / Fix / Optimize / Comment |
+| [`browser-extension/`](browser-extension) | **Browser extension (Manifest V3)** — popup chat, page summarize, selection actions (Chrome, Edge, Brave, Ulaa, Firefox) |
 
-## Build from source
+## Quick start
 
-```bash
-npm install
-npm run compile
-npx @vscode/vsce package
-```
+### VS Code extension
+1. Get an API key: <https://zikriyonai.zeaipc.in/keys>
+2. Install `vscode-extension/zikriyonai.vsix` (**Extensions → … → Install from VSIX…**) or build it:
+   ```bash
+   cd vscode-extension
+   npm install && npm run compile && npx @vscode/vsce package
+   ```
+3. Command Palette → **ZikriyonAI: Set API Key**.
 
-This produces `zikriyonai-0.1.0.vsix`.
+### Browser extension
+1. Get an API key: <https://zikriyonai.zeaipc.in/keys>
+2. Chrome / Edge / Brave / Ulaa → `chrome://extensions` (Ulaa: `ulaa://extensions`) → **Developer mode** → **Load unpacked** → `browser-extension/`
+   Firefox → `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → `browser-extension/manifest.firefox.json`
+3. Open the popup → gear icon → paste the key → **Save settings**.
+
+Store-ready zips live in `browser-extension/`: `zikriyonai-chrome-edge.zip`, `zikriyonai-ulaa.zip`, `zikriyonai-firefox.zip`.
 
 ## Links
 
 - Website: <https://zikriyonai.zeaipc.in>
 - API keys: <https://zikriyonai.zeaipc.in/keys>
-- Source: <https://github.com/zikreameen/extensions>
+- API: `https://api.zikriyonai.zeaipc.in/v1` · default model `zikriyonai-7b`
 
 ## License
 

@@ -2,7 +2,7 @@
 
 AI assistant in your browser: chat in the toolbar popup, summarize any page, and explain / summarize / translate any selected text from the right-click menu.
 
-Works on **Chrome, Edge, Brave and Firefox**.
+Works on **Chrome, Edge, Brave, Ulaa and Firefox**.
 
 ## Features
 
@@ -25,11 +25,13 @@ Works on **Chrome, Edge, Brave and Firefox**.
 
 ## Load unpacked (development)
 
-### Chrome / Edge / Brave
-1. Open `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
+### Chrome / Edge / Brave / Ulaa
+1. Open the extensions page: `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`, **Ulaa: `ulaa://extensions`**).
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select this `browser-extension/` folder.
 4. Pin **ZikriyonAI** from the toolbar puzzle icon.
+
+> **Ulaa** is Chromium-based (Zoho), so the same Chrome build works — use `zikriyonai-ulaa.zip` for a store-ready archive, or load unpacked directly. Ulaa can also install from the Chrome Web Store once the extension is published there.
 
 ### Firefox
 1. Open `about:debugging#/runtime/this-firefox`.
@@ -44,6 +46,7 @@ Two archives are included in this folder:
 | File | Manifest | Store |
 | --- | --- | --- |
 | `zikriyonai-chrome-edge.zip` | `manifest.json` (service worker) | Chrome Web Store, Microsoft Edge Add-ons, Brave |
+| `zikriyonai-ulaa.zip` | `manifest.json` (service worker — same build) | Ulaa (load unpacked / Chrome Web Store) |
 | `zikriyonai-firefox.zip` | `manifest.json` (Firefox / gecko settings) | Firefox Add-ons (AMO) |
 
 ## Publish steps
