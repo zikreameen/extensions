@@ -66,6 +66,14 @@ Two archives are included in this folder:
 2. Upload `zikriyonai-chrome-edge.zip`.
 3. Fill in store listing + privacy practices → Submit for review.
 
+### Android par test karna ho (Chrome for Android extensions support nahi karta)
+Chrome for Android extensions nahi chalata (`chrome://extensions` hi nahi hota). Phone par chalane ke liye:
+1. **Lemur Browser** (Play Store) install karo — Chrome/Edge extensions support karta hai.
+2. `zikriyonai.crx` ko phone me copy karo → Lemur → Extensions → **Import local extension (.crx)**.
+3. Ya **Quetta / Yandex / Brave for Android** me (Chrome Web Store par publish hone ke baad) store se install karo.
+
+PC/laptop par normal tarika: Chrome → `chrome://extensions` → Developer mode → **Load unpacked** → ye folder.
+
 ### Ulaa (Zoho, Chromium-based)
 Ulaa ka apna koi extension store nahi hai — wo Chrome Web Store se hi extensions install karta hai.
 Isliye **Chrome Web Store par publish hone ke baad Ulaa users bhi ek click me install kar sakte hain**:
