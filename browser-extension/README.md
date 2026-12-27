@@ -1,0 +1,84 @@
+# ZikriyonAI — Browser Extension (Manifest V3)
+
+AI assistant in your browser: chat in the toolbar popup, summarize any page, and explain / summarize / translate any selected text from the right-click menu.
+
+Works on **Chrome, Edge, Brave and Firefox**.
+
+## Features
+
+- **Toolbar popup chat** — compact dark/light UI, SSE streaming, **Stop**, **Copy reply**, **Clear chat**
+- **Summarize this page** — reads the visible text of the active tab and summarizes it
+- **Right-click context menu** (on any selected text):
+  - `ZikriyonAI: Explain in Hinglish`
+  - `ZikriyonAI: Summarize Selection`
+  - `ZikriyonAI: Translate (Hindi ↔ English)`
+- **Reply language selector** — Auto / Hinglish / Hindi / Urdu / English
+- **Settings** (gear icon in the popup): API key, base URL, model — saved in `chrome.storage.local`
+- Minimal permissions: `activeTab`, `contextMenus`, `storage`, `scripting` + host permission only for `https://api.zikriyonai.zeaipc.in/*`
+
+## Setup
+
+1. Get an API key at <https://zikriyonai.zeaipc.in/keys> (`sk-arc-…`).
+2. Load the extension (see below).
+3. Open the popup → gear icon → paste the key → **Save settings**.
+4. Default API base URL: `https://api.zikriyonai.zeaipc.in/v1` · default model: `zikriyonai-7b`.
+
+## Load unpacked (development)
+
+### Chrome / Edge / Brave
+1. Open `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
+2. Turn on **Developer mode**.
+3. Click **Load unpacked** and select this `browser-extension/` folder.
+4. Pin **ZikriyonAI** from the toolbar puzzle icon.
+
+### Firefox
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and pick `manifest.firefox.json`
+   (for a permanent install, the Firefox zip uses this manifest as `manifest.json`).
+3. If the API calls fail, open `about:addons` → ZikriyonAI → **Permissions** and allow access to `api.zikriyonai.zeaipc.in`.
+
+## Store-ready packages
+
+Two archives are included in this folder:
+
+| File | Manifest | Store |
+| --- | --- | --- |
+| `zikriyonai-chrome-edge.zip` | `manifest.json` (service worker) | Chrome Web Store, Microsoft Edge Add-ons, Brave |
+| `zikriyonai-firefox.zip` | `manifest.json` (Firefox / gecko settings) | Firefox Add-ons (AMO) |
+
+## Publish steps
+
+### Microsoft Edge Add-ons (free)
+1. Go to <https://partner.microsoft.com/dashboard/microsoftedge> → **New extension**.
+2. Upload `zikriyonai-chrome-edge.zip`.
+3. Fill in description, screenshots, privacy → Submit for review.
+
+### Firefox Add-ons — AMO (free)
+1. Go to <https://addons.mozilla.org/developers/> → **Submit a new add-on**.
+2. Choose **On this site** (or "On your own") and upload `zikriyonai-firefox.zip`.
+3. The manifest already carries `browser_specific_settings.gecko` (`zikriyonai@zeaipc.in`).
+
+### Chrome Web Store (one-time $5 developer fee)
+1. Go to <https://chrome.google.com/webstore/devconsole> → **New item**.
+2. Upload `zikriyonai-chrome-edge.zip`.
+3. Fill in store listing + privacy practices → Submit for review.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `manifest.json` | Chrome / Edge / Brave MV3 manifest |
+| `manifest.firefox.json` | Firefox MV3 manifest (gecko settings) |
+| `background.js` | Context menus + opening the popup |
+| `popup.html` / `popup.css` / `popup.js` | Chat popup UI + streaming client |
+| `icons/icon16.png`, `icon48.png`, `icon128.png` | Extension icons |
+
+## Links
+
+- Website: <https://zikriyonai.zeaipc.in>
+- API keys: <https://zikriyonai.zeaipc.in/keys>
+- Source: <https://github.com/zikreameen/extensions>
+
+## License
+
+MIT © Zikr-e-Ameen Innovations & Programming Corporation (ZEAIPC)

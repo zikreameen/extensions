@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZikriyonAI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-theme="dark">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="logo" />
+        <div class="brand-text">
+          <b>ZikriyonAI</b>
+          <small id="modelName">zikriyonai-7b</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <select id="langSelect" class="lang" title="Reply language" aria-label="Reply language">
+          <option value="auto">Auto</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">Hindi</option>
+          <option value="urdu">Urdu</option>
+          <option value="english">English</option>
+        </select>
+        <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        <button id="clearBtn" class="icon-btn" title="Clear chat" aria-label="Clear chat">Clear</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <section id="settingsPanel" class="settings hidden">
+      <label for="apiKeyInput">API key</label>
+      <input id="apiKeyInput" type="password" placeholder="sk-arc-..." autocomplete="off" spellcheck="false" />
+      <p class="hint-row">
+        Get a key at
+        <a id="getKeyLink" href="https://zikriyonai.zeaipc.in/keys" target="_blank" rel="noreferrer">zikriyonai.zeaipc.in/keys</a>
+      </p>
+      <label for="baseUrlInput">Base URL</label>
+      <input id="baseUrlInput" type="text" placeholder="https://api.zikriyonai.zeaipc.in/v1" spellcheck="false" />
+      <label for="modelInput">Model</label>
+      <input id="modelInput" type="text" placeholder="zikriyonai-7b" spellcheck="false" />
+      <button id="saveSettings" class="btn primary block">Save settings</button>
+      <p id="saveNote" class="note"></p>
+    </section>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <div class="quick-row">
+      <button id="summarizePage" class="chip-btn" title="Summarize the visible text of this page">Summarize this page</button>
+    </div>
+
+    <footer class="composer">
+      <textarea id="input" rows="2" placeholder="Ask ZikriyonAI… (Enter to send, Shift+Enter for new line)"></textarea>
+      <div class="row">
+        <span id="status" class="status">Ready</span>
+        <button id="stopBtn" class="btn stop hidden">Stop</button>
+        <button id="sendBtn" class="btn primary">Send</button>
+      </div>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
