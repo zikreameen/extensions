@@ -61,10 +61,21 @@ Two archives are included in this folder:
 2. Choose **On this site** (or "On your own") and upload `zikriyonai-firefox.zip`.
 3. The manifest already carries `browser_specific_settings.gecko` (`zikriyonai@zeaipc.in`).
 
-### Chrome Web Store (one-time $5 developer fee)
+### Chrome Web Store (one-time $5 developer fee) — yehi Ulaa ke liye bhi publish hai
 1. Go to <https://chrome.google.com/webstore/devconsole> → **New item**.
 2. Upload `zikriyonai-chrome-edge.zip`.
 3. Fill in store listing + privacy practices → Submit for review.
+
+### Ulaa (Zoho, Chromium-based)
+Ulaa ka apna koi extension store nahi hai — wo Chrome Web Store se hi extensions install karta hai.
+Isliye **Chrome Web Store par publish hone ke baad Ulaa users bhi ek click me install kar sakte hain**:
+
+1. Ulaa me <https://chromewebstore.google.com> kholo aur "ZikriyonAI" search karo (ya seedha store link kholo).
+2. **Add to Ulaa** → **Add extension** dabao.
+3. Toolbar ke puzzle icon → ZikriyonAI pin kar lo.
+
+Testing ke liye (store par publish hone se pehle): `ulaa://extensions` → Developer mode ON → **Load unpacked** → `browser-extension/` folder.
+`zikriyonai-ulaa.zip` wahi Chromium build hai — Chrome Web Store par upload ke liye `zikriyonai-chrome-edge.zip` use karo (dono same content).
 
 ## Files
 
